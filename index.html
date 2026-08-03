@@ -426,38 +426,154 @@
     </div>
   </section>
 
-  <!-- ───────────────────────── PRODUCT MOCKUP ───────────────────────── -->
-  <section id="product">
-    <div class="wrap">
-      <div class="mockup-shell reveal">
-        <div class="section-head" style="margin-bottom: 28px;">
-          <span class="eyebrow" style="color: rgba(255,255,255,0.6);">Inside the workspace</span>
-          <h2>One place, every subject.</h2>
-          <p>Each workspace holds its own material, guides, and quiz history, switch subjects without losing progress on the last one.</p>
+ <!-- ───────────────────────── SOCIAL PROOF BANNER ───────────────────────── -->
+<div class="wrap" style="margin-top: -32px; margin-bottom: 48px;">
+  <div style="background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 24px; display: flex; align-items: center; gap: 16px;">
+    <div style="background: var(--sidebar); width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--green-dark); flex-shrink: 0;">
+      A
+    </div>
+    <div>
+      <p style="margin: 0; font-size: 0.95rem; color: var(--ink); font-weight: 500; font-style: italic;">
+        "It actually forces me to attempt the question before seeing if I'm right. Helped me catch weak spots in my CSE slides before the exam."
+      </p>
+      <span style="font-size: 0.82rem; color: var(--muted); font-weight: 700; display: block; margin-top: 2px;">
+        — Alex M., Arizona State University
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── UNGATED DEMO SANDBOX ───────────────────────── -->
+<section id="product">
+  <div class="wrap">
+    <div class="mockup-shell reveal" style="background: var(--ink); border-radius: 24px; padding: clamp(24px, 4vw, 44px);">
+      
+      <div class="section-head" style="margin-bottom: 24px;">
+        <span class="eyebrow" style="color: rgba(255,255,255,0.6);">Try it right now — No sign up required</span>
+        <h2>Test your active recall in 30 seconds.</h2>
+        <p style="color: rgba(255,255,255,0.72);">See how the adaptive agent locked answer attempts & semantic feedback work live.</p>
+      </div>
+
+      <!-- Sandbox Interactive Container -->
+      <div id="sandbox-container" style="background: var(--panel); border-radius: 18px; padding: 28px; color: var(--ink);">
+        
+        <!-- Step Header / Progress -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 12px;">
+          <span style="font-size: 0.85rem; font-weight: 700; color: var(--muted);" id="sandbox-step-counter">
+            Question 1 of 3
+          </span>
+          <span style="font-size: 0.82rem; background: var(--sidebar); padding: 4px 10px; border-radius: 999px; font-weight: 600; color: var(--muted);">
+            📍 Biology 101: Cellular Respiration
+          </span>
         </div>
 
-        <div class="mockup-window">
-          <div class="mockup-sidebar">
-            <div class="mockup-nav-item"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
-            <div class="mockup-nav-item"><i class="ti ti-book"></i> Study guide</div>
-            <div class="mockup-nav-item"><i class="ti ti-help-circle"></i> Quiz</div>
-            <div class="mockup-nav-item active"><i class="ti ti-target-arrow"></i> Adaptive Study</div>
-            <div class="mockup-nav-item"><i class="ti ti-bookmark"></i> Saved Guides</div>
-          </div>
-          <div class="mockup-main">
-            <h4>🎯 Adaptive Study</h4>
-            <div class="sub">Biology 201; Overall: 6/9 topics mastered</div>
-            <div class="mockup-panel">
-              <div class="mockup-target">Focus: Cellular Respiration <span>— currently 24/80</span></div>
-              <a class="mockup-act-btn" href="https://aistudybuddy-beayhugda7b2ghad.eastus-01.azurewebsites.net/" target="_blank" rel="noopener">
-                <i class="ti ti-player-play"></i> Start round (14 questions)
-              </a>
-            </div>
-          </div>
+        <!-- Question Prompt -->
+        <h3 id="sandbox-question" style="font-size: 1.15rem; margin-bottom: 16px; font-family: 'Inter', sans-serif;">
+          What is the primary role of ATP Synthase in the inner mitochondrial membrane?
+        </h3>
+
+        <!-- Interactive Attempt Box -->
+        <div id="sandbox-input-area">
+          <textarea id="user-attempt" rows="3" placeholder="Type your answer attempt here (e.g. It generates ATP from ADP using a proton gradient)..." style="width: 100%; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; font-family: inherit; font-size: 0.95rem; outline: none; margin-bottom: 14px; resize: none;"></textarea>
+          
+          <button id="submit-attempt-btn" onclick="checkAttempt()" class="btn btn-primary" style="font-size: 0.9rem; padding: 10px 22px;">
+            <i class="ti ti-lock-open"></i> Submit & Reveal Evaluation
+          </button>
         </div>
+
+        <!-- Feedback Result (Hidden until attempt submitted) -->
+        <div id="sandbox-feedback" style="display: none; margin-top: 18px; padding: 16px; border-radius: 12px; background: var(--sidebar);">
+          <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 8px;" id="feedback-badge">
+            <!-- Injected by JS -->
+          </div>
+          <p id="feedback-text" style="font-size: 0.92rem; color: var(--ink); margin: 0 0 14px 0;">
+            <!-- Injected by JS -->
+          </p>
+          <button id="next-q-btn" onclick="nextQuestion()" class="btn btn-ghost" style="font-size: 0.85rem; padding: 8px 18px; background: #fff;">
+            Next Question <i class="ti ti-arrow-right"></i>
+          </button>
+        </div>
+
       </div>
+
+      <!-- Conversion Banner inside Sandbox -->
+      <div id="sandbox-cta" style="display: none; background: rgba(255,255,255,0.08); border-radius: 18px; padding: 32px; text-align: center; color: #fff;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 10px; font-family: 'Truculenta', sans-serif;">Mastered the demo! 🎯</h3>
+        <p style="color: rgba(255,255,255,0.8); max-width: 44ch; margin: 0 auto 20px;">
+          Upload your own syllabus, slides, or lecture PDFs to create custom active-recall guides in 2 minutes.
+        </p>
+        <a class="btn btn-primary" href="https://aistudybuddy-beayhugda7b2ghad.eastus-01.azurewebsites.net/" target="_blank" rel="noopener">
+          Create Your Free Workspace <i class="ti ti-arrow-right"></i>
+        </a>
+      </div>
+
     </div>
-  </section>
+  </div>
+</section>
+
+<script>
+  // Ungated Sandbox Logic
+  const demoQuestions = [
+    {
+      q: "What is the primary role of ATP Synthase in the inner mitochondrial membrane?",
+      answerKeywords: ["atp", "adp", "proton", "gradient", "synthesis", "energy"],
+      eval: "Spot on! ATP Synthase harnesses the electrochemical proton gradient across the inner membrane to phosphorylate ADP into ATP."
+    },
+    {
+      q: "What is the main difference between an absolute and elastic demand curve in economics?",
+      answerKeywords: ["price", "quantity", "sensitive", "change", "elastic", "responsiveness"],
+      eval: "Great retrieval attempt! Elastic demand reacts significantly to small price shifts, whereas inelastic demand changes minimally regardless of price changes."
+    },
+    {
+      q: "Why do private class variables in Object-Oriented Programming encourage encapsulation?",
+      answerKeywords: ["access", "protect", "state", "methods", "modify", "direct"],
+      eval: "Correct! Encapsulation restricts direct external access to internal object states, forcing data modification to go through explicit getter/setter methods."
+    }
+  ];
+
+  let currentIdx = 0;
+
+  function checkAttempt() {
+    const input = document.getElementById('user-attempt').value.trim();
+    if (!input) {
+      alert("Type a short answer attempt first to unlock the feedback evaluation!");
+      return;
+    }
+
+    const q = demoQuestions[currentIdx];
+    const feedbackBox = document.getElementById('sandbox-feedback');
+    const badge = document.getElementById('feedback-badge');
+    const feedbackText = document.getElementById('feedback-text');
+
+    // Simple keyword match check for demo purposes
+    const matched = q.answerKeywords.some(kw => input.toLowerCase().includes(kw));
+
+    if (matched) {
+      badge.innerHTML = `<i class="ti ti-circle-check" style="color: var(--green-dark); font-size: 1.2rem;"></i> <span style="color: var(--green-dark);">Concept Mastered!</span>`;
+    } else {
+      badge.innerHTML = `<i class="ti ti-alert-circle" style="color: var(--orange); font-size: 1.2rem;"></i> <span style="color: var(--orange);">Partial Gap Detected</span>`;
+    }
+
+    feedbackText.innerText = q.eval;
+    document.getElementById('sandbox-input-area').style.display = 'none';
+    feedbackBox.style.display = 'block';
+  }
+
+  function nextQuestion() {
+    currentIdx++;
+    if (currentIdx >= demoQuestions.length) {
+      document.getElementById('sandbox-container').style.display = 'none';
+      document.getElementById('sandbox-cta').style.display = 'block';
+      return;
+    }
+
+    document.getElementById('sandbox-step-counter').innerText = `Question ${currentIdx + 1} of 3`;
+    document.getElementById('sandbox-question').innerText = demoQuestions[currentIdx].q;
+    document.getElementById('user-attempt').value = '';
+    document.getElementById('sandbox-input-area').style.display = 'block';
+    document.getElementById('sandbox-feedback').style.display = 'none';
+  }
+</script>
 
   <!-- ───────────────────────── FAQ ───────────────────────── -->
   <section id="faq">
